@@ -17,11 +17,11 @@ const alternativeDebtScript=[
 const bankruptcyScript=[
   {type:'heading',text:'QUALIFICATIONS',anchor:'bankruptcy-qualifications'},
   {type:'paragraph',text:'1. Are you over the age of 21?'},
-  {type:'paragraph',text:'2. Are you currently employed?'},
-  {type:'paragraph',text:'3. Is your monthly income under $10,000?'},
+  {type:'paragraph',text:'2. Are you currently employed? Must be YES'},
+  {type:'paragraph',text:'3. Is your monthly income under $10,000? Must be UNDER'},
   {type:'paragraph',text:'4. Have you ever filed for bankruptcy? (Must be NO.)'},
-  {type:'paragraph',text:'5. Do you have $10,000 or more in debt, including credit cards, personal loans, payday loans, Buy Now, Pay Later balances or back taxes?'},
-  {type:'paragraph',text:'6. If you have student loan debt, is your balance over $20,000?'}
+  {type:'paragraph',text:'5. Do you have $10,000 or more in debt, including credit cards, personal loans, payday loans, Buy Now, Pay Later balances or back taxes? Must be YES.'},
+  {type:'paragraph',text:'6. If you have student loan debt, is your balance over $20,000? Must be OVER.'}
 ];
 let activeView='debt';function setActive(){document.querySelectorAll('[data-view]').forEach(b=>{const sel=b.dataset.view===activeView;b.classList.toggle('active',sel);b.setAttribute('aria-pressed',String(sel));});}
 function show(view){activeView=view;setActive();const isRebut=view.startsWith('r');const item=isRebut?DATA.rebuttals.find(x=>x.id===view):null;document.getElementById('category').textContent=isRebut?'REBUTTAL LIBRARY':'SCREENING LIBRARY';document.getElementById('viewTitle').textContent=isRebut?item.title:view==='debt'?'Debt Screening':view==='altdebt'?'Alternative pre-transfer DEBT':view==='bankruptcy'?'Bankruptcy Screening':'No Debt Screening';document.getElementById('viewDescription').textContent=isRebut?'Individual objection or member question. Refer to the wording below.':'Read the complete script from top to bottom. Scroll naturally; nothing in the script requires a click.';document.getElementById('docLabel').textContent=isRebut?'REBUTTAL REFERENCE':view==='debt'?'DEBT SCREENING':view==='altdebt'?'ALTERNATIVE PRE-TRANSFER DEBT':view==='bankruptcy'?'BANKRUPTCY SCREENING':'NO DEBT SCREENING';content.replaceChildren();outline.replaceChildren();document.querySelectorAll('#rebuttalNav .nav-btn').forEach(b=>{b.classList.toggle('active',b.dataset.view===view);b.setAttribute('aria-pressed',String(b.dataset.view===view));});
